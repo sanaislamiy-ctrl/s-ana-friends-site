@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>این گوشه مال توئه! 🎀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #f8eaff, #e1f4ff, #fff4d8, #ffe5ef);
+  color: #55466d;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 470px;
+  background: rgba(255,255,255,0.88);
+  border: 2px solid white;
+  border-radius: 30px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(130, 100, 160, 0.15);
+}
+
+h1 {
+  font-size: 25px;
+  color: #9b70c9;
+  line-height: 1.8;
+}
+
+h2 {
+  font-size: 21px;
+  line-height: 1.8;
+}
+
+p {
+  line-height: 2;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 18px;
+  border: 2px solid #e6d4f6;
+  background: #fffaff;
+  font-family: Tahoma;
+  font-size: 16px;
+  text-align: center;
+  margin: 12px 0;
+  outline: none;
+}
+
+button {
+  font-family: Tahoma;
+  font-size: 15px;
+  border: none;
+  border-radius: 18px;
+  padding: 13px 17px;
+  margin: 7px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
+
+.option {
+  width: 90%;
+  background: #eee2ff;
+  color: #675080;
+}
+
+.option:nth-of-type(even) {
+  background: #e0f3ff;
+}
+
+.option:nth-of-type(3n) {
+  background: #fff0c9;
+}
+
+.main-btn {
+  background: #d8b8ff;
+  color: #49365f;
+  font-weight: bold;
+  width: 85%;
+}
+
+.secret {
+  position: fixed;
+  bottom: 15px;
+  left: 12px;
+  background: #c9eaff;
+  color: #4a6780;
+  font-size: 12px;
+  border-radius: 25px;
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  background: #fff0f8;
+  border-radius: 22px;
+  padding: 15px;
+  margin: 15px 0;
+  line-height: 2.2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- مرحله اول -->
+  <div id="stage1">
+    <h1>این گوشه مال توئه! 🎀</h1>
+    <p>صبر کن ببینم… 🤨<br>
+    تو کدوم دوستِ سنایی؟</p>
+
+    <input id="nameInput" placeholder="اسمتو اینجا بنویس ✨">
+
+    <button class="main-btn" onclick="start()">بزن بریم! 💌</button>
+  </div>
+
+  <!-- مرحله دوم -->
+  <div id="stage2" class="hidden">
+    <h2 id="powerTitle"></h2>
+    <p>اگه یه قدرت عجیب داشتی، کدومو انتخاب می‌کردی؟</p>
+
+    <button class="option" onclick="power('نامرئی شدن')">
+      🫥 نامرئی شدن
+    </button>
+
+    <button class="option" onclick="power('کنترل ذهن')">
+      🧠 کنترل ذهن بقیه
+    </button>
+
+    <button class="option" onclick="power('توقف زمان')">
+      ⏰ متوقف کردن زمان
+    </button>
+
+    <button class="option" onclick="power('تبدیل شدن به گربه')">
+      🐈 تبدیل شدن به گربه
+    </button>
+  </div>
+
+  <!-- مرحله سوم -->
+  <div id="stage3" class="hidden">
+    <h2 id="snackTitle"></h2>
+    <p>حالا یه سؤال به شدت حیاتی! 🍟</p>
+    <p>اگه الان یه خوراکی جلوت بود، چی می‌خوردی؟</p>
+
+    <button class="option" onclick="snack('پیتزا')">🍕 پیتزا</button>
+    <button class="option" onclick="snack('چیپس')">🥔 چیپس</button>
+    <button class="option" onclick="snack('شکلات')">🍫 شکلات</button>
+    <button class="option" onclick="snack('همه‌شون')">😌 همه‌شون</button>
+  </div>
+
+  <!-- مرحله چهارم -->
+  <div id="stage4" class="hidden">
+    <h2 id="jokeTitle"></h2>
+    <p>خب حالا یکی از اینا رو بزن 😂</p>
+
+    <button class="option" onclick="joke(1)">
+      🤨 یه حقیقت مهم
+    </button>
+
+    <button class="option" onclick="joke(2)">
+      🧠 تست هوش
+    </button>
+
+    <button class="option" onclick="joke(3)">
+      👀 یه سؤال مشکوک
+    </button>
+
+    <div id="jokeResult" class="message hidden"></div>
+
+    <button class="main-btn" onclick="nextStage()">
+      بریم مرحله بعد 🎀
+    </button>
+  </div>
+
+  <!-- مرحله پنجم -->
+  <div id="stage5" class="hidden">
+    <h2 id="messageTitle"></h2>
+
+    <div class="message" id="personalMessage"></div>
+
+    <button class="main-btn" onclick="finish()">
+      باز کردن جایزه 🎁
+    </button>
+  </div>
+
+  <!-- مرحله آخر -->
+  <div id="stage6" class="hidden">
+    <h1>تبریک! 🎉</h1>
+
+    <p id="finalMessage"></p>
+
+    <div class="message">
+      🏆 جایزه تو:<br>
+      عنوان رسمی «دوستِ خفنِ سنایی»<br>
+      بدون امکان پس گرفتن 😂🎀
+    </div>
+
+    <button class="main-btn" onclick="location.reload()">
+      از اول؟ 🔄
+    </button>
+  </div>
+
+</div>
+
+<!-- دکمه مخفی -->
+<button class="secret" onclick="secretClick()">
+  اینجا رو نزن 😶
+</button>
+
+<script>
+
+let friendName = "";
+let selectedPower = "";
+let selectedSnack = "";
+let secretCount = 0;
+
+function start() {
+  friendName = document.getElementById("nameInput").value.trim();
+
+  if (friendName === "") {
+    alert("اول اسمتو بنویس دیگه 😭");
+    return;
+  }
+
+  showStage(2);
+
+  document.getElementById("powerTitle").innerText =
+    `خب ${friendName} جان، بیا ببینیم چه موجودی هستی 👀`;
+}
+
+function showStage(number) {
+  for (let i = 1; i <= 6; i++) {
+    document.getElementById("stage" + i).classList.add("hidden");
+  }
+
+  document.getElementById("stage" + number).classList.remove("hidden");
+}
+
+function power(choice) {
+  selectedPower = choice;
+
+  showStage(3);
+
+  document.getElementById("snackTitle").innerText =
+    `${friendName} با قدرت «${choice}» وارد مرحله خوراکی شد 😭`;
+}
+
+function snack(choice) {
+  selectedSnack = choice;
+
+  showStage(4);
+
+  document.getElementById("jokeTitle").innerText =
+    `خب ${friendName}، وقتشه شخصیتتو بیشتر بشناسیم 😂`;
+}
+
+function joke(number) {
+  let result = document.getElementById("jokeResult");
+
+  result.classList.remove("hidden");
+
+  if (number === 1) {
+    result.innerText =
+      `${friendName}، حقیقت اینه که تو الان داری یه سایت رو جدی جدی پر می‌کنی که آخرش هیچی نصیبت نشه 😭`;
+  }
+
+  if (number === 2) {
+    result.innerText =
+      `سؤال: اگه ${friendName} با خودش مسابقه بده، کی برنده می‌شه؟ 🤔 جواب: هرکی تقلب کنه!`;
+  }
+
+  if (number === 3) {
+    result.innerText =
+      `یه سؤال مشکوک: ${friendName} چرا هنوز اینجاست؟ چون سنایی گفته برو مرحله بعد 😂`;
+  }
+}
+
+function nextStage() {
+  showStage(5);
+
+  document.getElementById("messageTitle").innerText =
+    `یه پیام مخصوص خودت، ${friendName} 💌`;
+
+  document.getElementById("personalMessage").innerText =
+    `${friendName} جان! تو همین الان ثابت کردی که آدم جالبی هستی 😂
+    قدرت انتخابیت ${selectedPower} بود و خوراکی مورد علاقت ${selectedSnack}!
+    امیدوارم همیشه کلی بخندی و روزای قشنگی داشته باشی.
+    این گوشه کوچولو مخصوص تو ساخته شده 🎀`;
+}
+
+function finish() {
+  showStage(6);
+
+  document.getElementById("finalMessage").innerText =
+    `${friendName}، تو همه مراحل رو با موفقیت رد کردی!
+    حالا برو به زندگیت برس، قهرمان 😂💗`;
+}
+
+function secretClick() {
+  secretCount++;
+
+  const messages = [
+    "گفتم نزن 😭",
+    "تو چرا به حرف گوش نمی‌دی؟ 😂",
+    "الان دیگه خیلی کنجکاوی!",
+    "باشه، تو برنده‌ای 🏆",
+    "این دکمه از دست تو استعفا داد 😶",
+    "سنایی گفته دیگه بسه! 🎀"
+  ];
+
+  alert(messages[(secretCount - 1) % messages.length]);
+}
+
+</script>
+
+</body>
+  </html>
+  
